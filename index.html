@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso BLOG Coletivo! ✨</title>
+    
+    <script src="https://unpkg.com/gun/gun.js"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #f73378;
+            --soft-pink: #fce4ec;
+            --bg-body: #ffc1d1;
+            --white: #ffffff;
+            --shadow: 0 8px 0px rgba(0,0,0,0.05);
+            --border-radius: 30px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', sans-serif; }
+
+        body {
+            background-color: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { width: 100%; max-width: 500px; }
+
+        .header {
+            text-align: center;
+            color: var(--white);
+            text-shadow: 2px 2px var(--dark-pink);
+            margin-bottom: 30px;
+        }
+
+        .diary-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 4px solid var(--primary-pink);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .diary-card__username {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            outline: none;
+            color: var(--dark-pink);
+            font-weight: bold;
+        }
+
+        .diary-card__input {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 2px dashed var(--primary-pink);
+            border-radius: 15px;
+            background-color: var(--soft-pink);
+            margin-bottom: 10px;
+            outline: none;
+            resize: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            background-color: var(--dark-pink);
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .post {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 8px solid var(--dark-pink);
+            animation: popIn 0.3s ease;
+        }
+
+        .post__user { color: var(--dark-pink); font-weight: bold; display: block; margin-bottom: 5px; }
+        .post__text { color: #555; word-wrap: break-word; white-space: pre-wrap; }
+        .post__date { font-size: 0.7rem; color: var(--primary-pink); margin-top: 5px; display: block; }
+
+        @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>✨ Nosso BLOG ✨</h1>
+    </header>
+
+    <main class="container">
+        <section class="diary-card">
+            <input type="text" id="js-username" class="diary-card__username" placeholder="Teu nome...">
+            <textarea id="js-input" class="diary-card__input" placeholder="Escreve algo para os teus amigos..."></textarea>
+            <button onclick="postar()" class="btn">Postar para Todos! 🚀</button>
+        </section>
+
+        <div id="js-feed"></div>
+    </main>
+
+    <script>
+        // CONEXÃO COM A BASE DE DADOS (Não mudar esta linha)
+        const gun = Gun(['https://gun-manhattan.herokuapp.com/gun']);
+        
+        // Esta é a vossa "sala" secreta. 
+        const db = gun.get('sala-exclusiva-amigos-cecilia-v1');
+
+        const input = document.getElementById('js-input');
+        const userInput = document.getElementById('js-username');
+        const feed = document.getElementById('js-feed');
+
+        // Lembra o teu nome para não digitares sempre
+        userInput.value = localStorage.getItem('blog_user_name') || "";
+        userInput.addEventListener('input', () => localStorage.setItem('blog_user_name', userInput.value));
+
+        function postar() {
+            const texto = input.value.trim();
+            const nome = userInput.value.trim() || "Anónimo";
+
+            if (texto === "") return alert("Escreve uma mensagem primeiro! ✨");
+
+            // Envia a mensagem para a nuvem
+            db.set({
+                usuario: nome,
+                texto: texto,
+                data: new Date().toLocaleString('pt-PT')
+            });
+
+            input.value = "";
+        }
+
+        // Recebe as mensagens da nuvem em tempo real
+        db.map().once((post, id) => {
+            if (!post || !post.texto) return;
+            
+            const div = document.createElement('article');
+            div.className = 'post';
+            div.innerHTML = `
+                <span class="post__user">@${post.usuario}</span>
+                <p class="post__text">${post.texto}</p>
+                <span class="post__date">${post.data}</span>
+            `;
+            // Coloca a mensagem nova no topo
+            feed.prepend(div);
+        });
+    </script>
+</body>
+</html>

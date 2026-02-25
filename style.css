@@ -1,0 +1,139 @@
+/* Variáveis e Reset */
+:root {
+    --primary-color: #d81b60;
+    --secondary-color: #f48fb1;
+    --bg-color: #fce4ec; /* Fundo Rosa Claro */
+    --card-bg: #ffffff;
+    --text-color: #4a4a4a;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-bottom: 2rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Acessibilidade: Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Header */
+.header {
+    background-color: var(--white);
+    padding: 2rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.header__title {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.header__subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Formulário (BEM: post-form) */
+.post-form {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.post-form__title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.post-form__input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--bg-color);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.post-form__input:focus {
+    border-color: var(--secondary-color);
+}
+
+.post-form__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Botões */
+.btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.3s;
+    flex: 1;
+}
+
+.btn:hover { opacity: 0.9; }
+.btn--primary { background-color: var(--primary-color); color: var(--white); }
+.btn--secondary { background-color: #ccc; color: var(--text-color); }
+
+/* Feed de Posts */
+.feed__title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.feed__card {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    border-left: 5px solid var(--primary-color);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+}    
